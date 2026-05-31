@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Example</title>
+    <style>
+      :root {
+        /* 与极光图底部山峦/夜空衔接 */
+        --page-bg: #050a0f;
+        --page-bg-mid: #0a121f;
+        --page-bg-deep: #121a2b;
+        --text: #e2e8f0;
+        --text-soft: #94a3b8;
+        --link: #a5f3fc;
+        --link-accent: #6ee7b7;
+        --footer-bg: linear-gradient(
+          120deg,
+          rgba(6, 78, 59, 0.82) 0%,
+          rgba(30, 58, 138, 0.75) 45%,
+          rgba(88, 28, 135, 0.78) 100%
+        );
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      body {
+        position: relative;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        /* 页眉以下：与极光底部同色阶，微光晕避免断层 */
+        background:
+          radial-gradient(ellipse 120% 80% at 50% 0%, rgba(18, 185, 129, 0.08), transparent 50%),
+          radial-gradient(ellipse 90% 60% at 80% 20%, rgba(99, 102, 241, 0.06), transparent 45%),
+          linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-mid) 35%, var(--page-bg-deep) 100%);
+        background-attachment: scroll;
+      }
+
+      #particles {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.38;
+      }
+
+      .page-content {
+        position: relative;
+        z-index: 1;
+        padding: 0 0 28px;
+      }
+
+      /* 极光照片：横向铺满、底部对齐，多保留下半（山峦与夜色）；仅顶部压暗便于读导航 */
+      .site-header {
+        position: relative;
+        overflow: visible;
+        /* 整块区域加高，让照片在导航下方仍有大片可见，相当于「超出」纯导航条高度 */
+        min-height: clamp(380px, 52vw, 720px);
+        padding: 18px 12px clamp(3rem, 10vw, 7.5rem);
+        background-color: var(--page-bg);
+        background-image:
+          linear-gradient(
+            to bottom,
+            rgba(18, 26, 43, 0.5) 0%,
+            rgba(5, 10, 15, 0.08) 32%,
+            transparent 55%
+          ),
+          url("欧若拉.jpg");
+        background-repeat: no-repeat;
+        background-size: 100% auto;
+        background-position: center bottom;
+        border-bottom: 1px solid rgba(94, 234, 212, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      }
+
+      .site-header__inner {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .page-content a {
+        color: var(--link);
+        text-decoration: none;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      }
+
+      .page-content a:hover {
+        color: var(--link-accent);
+        text-decoration: underline;
+      }
+
+      .page-content .nav-main {
+        color: #e8f4f8;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+      .page-content .nav-main:hover {
+        color: #ffffff;
+      }
+
+      .page-content .site-header .nav-main {
+        color: #f1f5f9;
+      }
+
+      .page-content h3,
+      .page-content h4 {
+        color: #f0fdf4;
+        margin: 0.4em 0;
+      }
+
+      .page-content h4 {
+        color: var(--text-soft);
+        font-weight: 500;
+      }
+
+      .page-content hr {
+        border: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(94, 234, 212, 0.45),
+          rgba(167, 139, 250, 0.45),
+          transparent
+        );
+      }
+
+      .page-content p,
+      .page-content strong {
+        color: #e2e8f0;
+      }
+
+      .page-content strong {
+        color: #a7f3d0;
+      }
+
+      /* 内容区图片：与深色页面自然融合 */
+      .content-img {
+        max-width: 100%;
+        height: auto;
+        vertical-align: middle;
+        border-radius: 14px;
+        box-shadow:
+          0 14px 40px rgba(15, 23, 42, 0.55),
+          0 0 0 1px rgba(148, 163, 184, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        filter: saturate(1.04) brightness(0.98);
+      }
+
+      .content-img-wrap {
+        display: inline-block;
+        max-width: 100%;
+        padding: 6px;
+        border-radius: 18px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(15, 23, 42, 0.35)
+        );
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .banner-row {
+        padding: 8px 12px 0;
+      }
+
+      .banner-row .content-img {
+        border-radius: 12px;
+      }
+
+      .main-strip {
+        padding: 16px 12px 0;
+      }
+    </style>
+</head>
+<body>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="page-content">
+      <!-- 页眉：极光照片背景 -->
+      <header class="site-header" role="banner">
+        <div class="site-header__inner">
+    <table width="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+    <tr height="90">
+        <td><span class="content-img-wrap"><img class="content-img" src="img/about/dae.jpg" alt="logo" width="150" height="60"></span></td>
+        <td><span class="content-img-wrap"><img class="content-img" src="img/banner/ying.jpg" alt="logo" width="150" height="60"></span></td>
+        <td><span class="content-img-wrap"><img class="content-img" src="img/banner/long.jpg" alt="logo" width="150" height="60"></span></td>
+        <td width="30%" align="left" style="padding-left: 10px;"><span style="color: #f8fafc; text-shadow: 0 2px 8px rgba(0,0,0,0.8);">再看削弱你！</span></td>
+        <td width="110" align="center"><a href="#" class="nav-main">网站首页</a></td>
+        <td width="110" align="center"><a href="#" class="nav-main">企业简介</a></td>
+        <td width="110" align="center"><a href="#" class="nav-main">业务合作</a></td>
+    </tr>
+    <tr height="30">
+        <td align="center"><a href="#">鳄</a></td>
+        <td align="center"><a href="#">鹰</a></td>
+        <td align="center"><a href="#">雀</a></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+        </div>
+      </header>
+
+    <!-- 横幅 -->
+    <table class="banner-row" width="1200" align="center" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td><img class="content-img" src="img/banner/banner2.jpg" alt="banner" width="1260" height="400"></td>
+    </tr>
+</table>
+
+
+    <!-- 内容区的制作  -->
+ <table width="100%" height="100" align="center" border="0" cellspacing="0" cellpadding="0" class="main-strip">
+    <tr>
+        <td align="center">
+            <a href="#" class="nav-main"> 公司简介</a> &nbsp;&nbsp;&nbsp;
+            <a href="#" class="nav-main"> 发展规划 </a>&nbsp;&nbsp;&nbsp;
+            <a href="#" class="nav-main"> 企业文化 </a>&nbsp;&nbsp;&nbsp;
+            <a href="#" class="nav-main"> 组织架构 </a>
+        </td>
+    </tr>
+</table>
+
+<table width="1200" align="center" border="0" cellspacing="0" cellpadding="0" class="main-strip">
+    <tr>
+        <td width="450" align="center" valign="top"><span class="content-img-wrap"><img class="content-img" src="img/about/zuozhu.png" alt="img" width="90%"></span></td>
+        <td>
+            <h3>个人简介</h3>
+            <h4>individual profile</h4>
+            <hr>
+            <strong>砥砺前行，立足大湾区</strong><br>
+            <p>大湾区基建创新发展有限公司（简称“大基建发展”），是一家立足于粤港澳大湾区，面向全国，展望全世界的综合性基建企业。我们秉承“精工细作，创新发展”的企业理念，致力于为客户提供从设计到施工，从材料供应到机械制造的一站式解决方案。</p>
+            <strong>业务广泛，专业精湛</strong>
+            <p>大基建发展以设计为先导，依托先进的工程理念和前沿的科技手段，为客户提供个性化、专业化的设计服务。我们的招标团队经验丰富，能够为各类基建项目提供公开、公平、公正的招标服务。在工程劳务和材料供应方面，我们坚持以质量为本，确保每一个工程都能以最优的效率和最高的质量完成。此外，我们还注重研发创新，不断推动基建技术的突破和进步。我们的机械制造业务更是涵盖了从传统到智能的全方位需求，为客户提供定制化的机械设备和服务。</p>
+
+            <strong>面向未来，国际视野</strong>
+            <p>作为一家具有国际视野的基建企业，大基建发展不仅关注国内市场的发展动态，还积极参与国际竞争与合作。我们致力于将中国的基建智慧和经验带到全世界，同时引进国际先进的基建理念和技术，为中国乃至全球的基建事业贡献力量。</p>
+
+            <strong>社会责任，企业公民</strong>
+            <p>大基建发展深知企业的成功不仅来自于自身的努力，更来自于社会的支持与信任。因此，我们始终将社会责任放在首位，积极参与社会公益事业，为社会的发展做出自己的贡献。同时，我们还注重环保和可持续发展，力求在推动基建事业发展的同时，保护我们的地球家园。</p>
+            <p>展望未来，大基建发展将继续以创新为动力，以质量为生命，以客户为中心，不断提升自身的综合实力和核心竞争力。我们坚信，在全体员工的共同努力下，大基建发展一定能够成为国内外基建领域的佼佼者，为实现中华民族的伟大复兴梦想贡献自己的力量。</p>
+
+        </td>
+        <td width="300" align="center" valign="top">
+            <span class="content-img-wrap"><img class="content-img" src="img/about/222.png" alt="图片 222" width="90%"></span>
+        </td>
+    </tr>
+</table>
+
+
+    <!-- 页脚区的制作 -->
+<footer style="background: var(--footer-bg); color: #f8fafc; padding: 40px 0; text-align: center; font-family: Arial, sans-serif; border-top: 1px solid rgba(94, 234, 212, 0.25);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <div style="margin-bottom: 20px;">
+            <a href="#" style="color: #cffafe; text-decoration: none; margin: 0 10px;">网站首页</a> |
+            <a href="#" style="color: #cffafe; text-decoration: none; margin: 0 10px;">联系我们</a> |
+            <a href="#" style="color: #cffafe; text-decoration: none; margin: 0 10px;">隐私政策</a>
+        </div>
+
+        <p style="margin: 10px 0; font-size: 14px;">
+            &copy; 2026 李文正个人网页。对的上面图片就是本人୧꒰•̀ᴗ•́꒱୨.
+        </p>
+
+        <p style="margin: 10px 0; font-size: 12px; color: #a5b4fc;">
+            我现在已经聪明到没有人能骗到我了
+        </p>
+    </div>
+</footer>
+    </div>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById("particles");
+        if (!canvas || !canvas.getContext) return;
+
+        var ctx = canvas.getContext("2d");
+        var dpr = window.devicePixelRatio || 1;
+        var particles = [];
+        var auroraColors = ["#22d3ee", "#34d399", "#a78bfa", "#2dd4bf", "#38bdf8"];
+
+        function resize() {
+          var rect = canvas.getBoundingClientRect();
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createParticles() {
+          particles.length = 0;
+          var w = window.innerWidth;
+          var baseCount = w < 480 ? 18 : w < 960 ? 26 : 34;
+
+          for (var i = 0; i < baseCount; i++) {
+            particles.push({
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              r: 1 + Math.random() * 2.2,
+              alpha: 0.1 + Math.random() * 0.28,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              color: auroraColors[(Math.random() * auroraColors.length) | 0],
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#050a0f";
+          ctx.globalAlpha = 1;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -20) p.x = window.innerWidth + 20;
+            if (p.x > window.innerWidth + 20) p.x = -20;
+            if (p.y < -20) p.y = window.innerHeight + 20;
+            if (p.y > window.innerHeight + 20) p.y = -20;
+
+            ctx.beginPath();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        var resizeTimeout;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(function () {
+            resize();
+            createParticles();
+          }, 160);
+        });
+
+        resize();
+        createParticles();
+        draw();
+      })();
+    </script>
+</body>
+</html>
