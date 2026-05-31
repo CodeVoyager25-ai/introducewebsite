@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李文正 - 个人简介</title>
+    <style>
+      :root {
+        /* 与极光图底部山峦/夜空衔接 */
+        --page-bg: #050a0f;
+        --page-bg-mid: #0a121f;
+        --page-bg-deep: #121a2b;
+        --surface-1: rgba(8, 14, 24, 0.72);
+        --surface-2: rgba(12, 22, 36, 0.58);
+        --text: #e2e8f0;
+        --text-soft: #94a3b8;
+        --link: #a5f3fc;
+        --link-accent: #6ee7b7;
+        --footer-bg: linear-gradient(
+          120deg,
+          rgba(6, 78, 59, 0.82) 0%,
+          rgba(30, 58, 138, 0.75) 45%,
+          rgba(88, 28, 135, 0.78) 100%
+        );
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      body {
+        position: relative;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        /* 页眉以下：与极光底部同色阶，微光晕避免断层 */
+        background:
+          radial-gradient(ellipse 120% 80% at 50% 0%, rgba(18, 185, 129, 0.08), transparent 50%),
+          radial-gradient(ellipse 90% 60% at 80% 20%, rgba(99, 102, 241, 0.06), transparent 45%),
+          linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-mid) 35%, var(--page-bg-deep) 100%);
+        background-attachment: scroll;
+      }
+
+      #particles {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.38;
+      }
+
+      .page-content {
+        position: relative;
+        z-index: 1;
+        padding: 0 0 28px;
+      }
+
+      /* 页眉：极光视频 + 上压暗 / 下渐隐接到页面底色，避免与内容区硬切 */
+      .site-header {
+        position: relative;
+        overflow: hidden;
+        min-height: clamp(380px, 52vw, 720px);
+        padding: 18px 12px clamp(3rem, 10vw, 7.5rem);
+        background-color: var(--page-bg);
+        border-bottom: none;
+        box-shadow: 0 22px 64px rgba(0, 0, 0, 0.2);
+      }
+
+      .site-header__video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .site-header__overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(18, 26, 43, 0.52) 0%,
+            rgba(5, 10, 15, 0.07) 30%,
+            transparent 52%
+          ),
+          linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 34%,
+            rgba(5, 10, 15, 0.52) 68%,
+            rgba(5, 10, 15, 0.9) 90%,
+            var(--page-bg) 100%
+          );
+      }
+
+      .site-header__inner {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* 页眉视频与正文之间的过渡桥，弱化硬分层 */
+      .hero-bridge {
+        height: clamp(26px, 4.2vw, 56px);
+        margin-top: -2px;
+        background:
+          radial-gradient(ellipse 90% 140% at 50% 0%, rgba(94, 234, 212, 0.16), transparent 55%),
+          linear-gradient(
+            180deg,
+            rgba(5, 10, 15, 0.96) 0%,
+            rgba(8, 14, 24, 0.84) 48%,
+            rgba(10, 18, 31, 0.56) 78%,
+            transparent 100%
+          );
+        pointer-events: none;
+      }
+
+      .page-content a {
+        color: var(--link);
+        text-decoration: none;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      }
+
+      .page-content a:hover {
+        color: var(--link-accent);
+        text-decoration: underline;
+      }
+
+      .page-content .nav-main {
+        color: #e8f4f8;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      }
+
+      .page-content .nav-main:hover {
+        color: #ffffff;
+      }
+
+      .page-content .site-header .nav-main {
+        color: #f1f5f9;
+      }
+
+      .page-content h3,
+      .page-content h4 {
+        color: #f0fdf4;
+        margin: 0.4em 0;
+      }
+
+      .page-content h4 {
+        color: var(--text-soft);
+        font-weight: 500;
+      }
+
+      .page-content hr {
+        border: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(94, 234, 212, 0.45),
+          rgba(167, 139, 250, 0.45),
+          transparent
+        );
+      }
+
+      .page-content p,
+      .page-content strong {
+        color: #e2e8f0;
+      }
+
+      .page-content strong {
+        color: #a7f3d0;
+      }
+
+      /* 内容区图片：与深色页面自然融合 */
+      .content-img {
+        max-width: 100%;
+        height: auto;
+        vertical-align: middle;
+        border-radius: 14px;
+        box-shadow:
+          0 14px 40px rgba(15, 23, 42, 0.55),
+          0 0 0 1px rgba(148, 163, 184, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        filter: saturate(1.04) brightness(0.98);
+      }
+
+      .content-img-wrap {
+        display: inline-block;
+        max-width: 100%;
+        padding: 6px;
+        border-radius: 18px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(15, 23, 42, 0.35)
+        );
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .banner-row {
+        position: relative;
+        padding: clamp(12px, 2.4vw, 24px) 12px 0;
+        margin-top: 0;
+        /* 与页眉结束色一致，再淡入正文背景，衔接横幅图 */
+        background: linear-gradient(
+          180deg,
+          rgba(8, 14, 24, 0.92) 0%,
+          rgba(10, 18, 31, 0.4) 26%,
+          transparent 58%
+        );
+      }
+
+      .banner-row .content-img {
+        border-radius: 12px;
+      }
+
+      .main-strip {
+        padding: 16px 12px 0;
+      }
+
+      .nav-strip {
+        margin-top: 8px;
+        background: linear-gradient(
+          180deg,
+          rgba(10, 18, 31, 0.56) 0%,
+          rgba(10, 18, 31, 0.2) 100%
+        );
+      }
+
+      .content-card {
+        margin-top: 12px;
+        border-radius: 18px;
+        background: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+        box-shadow:
+          0 22px 48px rgba(2, 6, 23, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+      }
+    </style>
+</head>
+<body>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="page-content">
+      <!-- 页眉：极光视频背景（请将 3.20.mp4 放在与本页同级目录） -->
+      <header class="site-header" role="banner">
+        <video
+          class="site-header__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="DawanquWebsite/3月22日 (11).mp4" type="video/mp4" />
+        </video>
+        <div class="site-header__overlay" aria-hidden="true"></div>
+        <div class="site-header__inner">
+    <table width="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+    <tr height="90">
+        <td><span class="content-img-wrap"><img class="content-img" src="img/about/dae.jpg" alt="logo" width="150" height="60"></span></td>
+        <td><span class="content-img-wrap"><img class="content-img" src="img/banner/ying.jpg" alt="logo" width="150" height="60"></span></td>
+        <td><span class="content-img-wrap"><img class="content-img" src="img/banner/long.jpg" alt="logo" width="150" height="60"></span></td>
+        <td width="30%" align="left" style="padding-left: 10px;"><span style="color: #f8fafc; text-shadow: 0 2px 8px rgba(0,0,0,0.8);">再看削弱你！</span></td>
+        
+    </tr>
+    <tr height="25">
+        <td align="center"><a href="#">鳄</a></td>
+        <td align="center"><a href="#">鹰</a></td>
+        <td align="center"><a href="#">雀</a></td>
+    
+    </tr>
+</table>
+        </div>
+      </header>
+
+      <div class="hero-bridge" aria-hidden="true"></div>
+
+
+    <!-- 内容区的制作  -->
+ <table width="100%" height="100" align="center" border="0" cellspacing="0" cellpadding="0" class="main-strip nav-strip">
+    <tr>
+        <td align="center">
+           
+         
+        </td>
+    </tr>
+</table>
+
+<table width="1200" align="center" border="0" cellspacing="0" cellpadding="0" class="main-strip content-card">
+    <tr>
+        <td width="450" align="center" valign="top"><span class="content-img-wrap"><img class="content-img" src="img/about/zuozhu.png" alt="个人照片" width="90%"></span></td>
+        <td>
+            <h3>个人简介</h3>
+            <h4>Personal Profile</h4>
+            <hr>
+            <strong>关于我</strong><br>
+            <p>热爱生活、专注成长，始终保持积极进取的人生态度，注重专业能力提升与个人价值实现。在学习与工作中坚持认真负责、踏实严谨，不断积累经验、突破自我，努力成为更优秀的自己。</p>
+            
+            <strong>专业能力</strong>
+            <p>具备扎实的专业基础与良好的学习能力，能够快速掌握新知识、新技能。擅长沟通协作、逻辑思考与问题解决，在团队合作中积极主动、乐于分享，能够高效完成各项任务。</p>
+
+            <strong>工作理念</strong>
+            <p>坚持以诚信为本、以责任为先，注重细节与效率，追求高质量的成果。始终保持热情与耐心，用心对待每一件事，用行动证明价值，用努力收获成长。</p>
+
+            <strong>生活态度</strong>
+            <p>热爱生活，乐观向上，注重身心健康与自我提升。喜欢探索新鲜事物，不断拓宽视野、丰富阅历，在平凡的日子里保持热爱，奔赴更好的未来。</p>
+            
+            <p>未来，我将继续保持初心，不断学习、不断进步，努力实现个人目标与理想，在属于自己的道路上稳步前行，创造更多可能。</p>
+
+        </td>
+        <td width="300" align="center" valign="top">
+            <span class="content-img-wrap"><img class="content-img" src="img/about/222.png" alt="生活照片" width="90%"></span>
+        </td>
+    </tr>
+</table>
+
+
+    <!-- 页脚区的制作 -->
+<footer style="background: var(--footer-bg); color: #f8fafc; padding: 40px 0; text-align: center; font-family: Arial, sans-serif; border-top: 1px solid rgba(94, 234, 212, 0.25);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <div style="margin-bottom: 20px;">
+            <a href="#" style="color: #cffafe; text-decoration: none; margin: 0 10px;">网站首页</a> |
+            <a href="#" style="color: #cffafe; text-decoration: none; margin: 0 10px;">联系我们</a> |
+            <a href="#" style="color: #cffafe; text-decoration: none; margin: 0 10px;">隐私政策</a>
+        </div>
+
+        <p style="margin: 10px 0; font-size: 14px;">
+            &copy; 2026 李文正个人网页。对的上面图片就是本人୧꒰•̀ᴗ•́꒱୨.
+        </p>
+
+        <p style="margin: 10px 0; font-size: 12px; color: #a5b4fc;">
+            我现在已经聪明到没有人能骗到我了
+        </p>
+    </div>
+</footer>
+    </div>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById("particles");
+        if (!canvas || !canvas.getContext) return;
+
+        var ctx = canvas.getContext("2d");
+        var dpr = window.devicePixelRatio || 1;
+        var particles = [];
+        var auroraColors = ["#22d3ee", "#34d399", "#a78bfa", "#2dd4bf", "#38bdf8"];
+
+        function resize() {
+          var rect = canvas.getBoundingClientRect();
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createParticles() {
+          particles.length = 0;
+          var w = window.innerWidth;
+          var baseCount = w < 480 ? 28 : w < 960 ? 40 : 70;
+
+          for (var i = 0; i < baseCount; i++) {
+            particles.push({
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              r: 1 + Math.random() * 2.2,
+              alpha: 0.1 + Math.random() * 0.28,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              color: auroraColors[(Math.random() * auroraColors.length) | 0],
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#050a0f";
+          ctx.globalAlpha = 1;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -20) p.x = window.innerWidth + 20;
+            if (p.x > window.innerWidth + 20) p.x = -20;
+            if (p.y < -20) p.y = window.innerHeight + 20;
+            if (p.y > window.innerHeight + 20) p.y = -20;
+
+            ctx.beginPath();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        var resizeTimeout;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(function () {
+            resize();
+            createParticles();
+          }, 160);
+        });
+
+        resize();
+        createParticles();
+        draw();
+      })();
+    </script>
+</body>
+</html>
